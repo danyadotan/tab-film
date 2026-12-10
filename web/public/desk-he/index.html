@@ -90,7 +90,7 @@
     </div>
   </div>
   <button onClick="{{ M.a.t }}" style="position:absolute;top:66px;left:56px;z-index:15;white-space:nowrap;display:{{ enl }}" class="btn btn-ghost">{{ M.a.lab }}</button>
-  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;left:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
+  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;right:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
   <sc-if value="{{ on0 }}" hint-placeholder-val="{{ true }}"><dc-import name="TAB Line Hebrew" style="zoom:{{ lz }}" top="{{ lineTop }}" line="{{ line }}" on-next="{{ walkNext }}" on-stop="{{ lineStop }}" on-ask="{{ ask }}" on-typing="{{ typing }}" on-choice="{{ choose }}" next-label="{{ walkNextLab }}" hint-size="0px,56px"></dc-import></sc-if>
 </div></div>
 
@@ -143,7 +143,7 @@
     </div>
   </div>
   <button onClick="{{ M.w.t }}" style="position:absolute;top:66px;left:56px;z-index:15;white-space:nowrap;display:{{ enl }}" class="btn btn-ghost">{{ M.w.lab }}</button>
-  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;left:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
+  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;right:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
   <sc-if value="{{ on1 }}" hint-placeholder-val="{{ false }}"><dc-import name="TAB Line Hebrew" style="zoom:{{ lz }}" top="{{ lineTop }}" line="{{ line }}" on-next="{{ walkNext }}" on-stop="{{ lineStop }}" on-ask="{{ ask }}" on-typing="{{ typing }}" on-choice="{{ choose }}" next-label="{{ walkNextLab }}" hint-size="0px,56px"></dc-import></sc-if>
 </div></div>
 
@@ -185,7 +185,7 @@
     </div>
   </div>
   <button onClick="{{ M.c.t }}" style="position:absolute;top:66px;left:56px;z-index:15;white-space:nowrap;display:{{ enl }}" class="btn btn-ghost">{{ M.c.lab }}</button>
-  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;left:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
+  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;right:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
   <sc-if value="{{ on2 }}" hint-placeholder-val="{{ false }}"><dc-import name="TAB Line Hebrew" style="zoom:{{ lz }}" top="{{ lineTop }}" line="{{ line }}" on-next="{{ walkNext }}" on-stop="{{ lineStop }}" on-ask="{{ ask }}" on-typing="{{ typing }}" on-choice="{{ choose }}" next-label="{{ walkNextLab }}" hint-size="0px,56px"></dc-import></sc-if>
 </div></div>
 
@@ -233,7 +233,7 @@
     </div>
     
   </div>
-  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;left:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
+  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;right:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
   <sc-if value="{{ on3 }}" hint-placeholder-val="{{ false }}"><dc-import name="TAB Line Hebrew" style="zoom:{{ lz }}" top="{{ lineTop }}" line="{{ line }}" on-next="{{ walkNext }}" on-stop="{{ lineStop }}" on-ask="{{ ask }}" on-typing="{{ typing }}" on-choice="{{ choose }}" next-label="{{ walkNextLab }}" hint-size="0px,56px"></dc-import></sc-if>
 </div></div>
 
@@ -279,7 +279,7 @@
 class Component extends DCLogic {
   INIT = { stage: 0, prev: null, board: false, bright: 85, warm: 25, sound: 'Soft', quiet: 'Digest', text: 'Roomy', motion: 'Full', pinned: false, asked: false, taken: false, copy: 'mine', joined: false, ok: {}, checked: {}, z: 1, walk: 0, walkMode: 'Both', said: {}, nudged: false, wide: {}, openRow: 0, big: true, iv: { open: false, i: -1, words: [], shown: 0, speaking: false }, line: { open: false, words: [], shown: 0, meta: '', speaking: false, controls: false, idle: false, choices: null } };
   state = { ...this.INIT };
-  componentDidMount() { this.fit = () => this.setState(st => { const zw = (window.innerWidth - 56) / 1280, zh = (window.innerHeight - 76) / 800; return { z: st.big ? Math.max(.4, Math.min(1.5, zw, zh)) : Math.min(1, zw) }; }); this.fit(); window.addEventListener('resize', this.fit); this.lastStage = 0; this.arrive(0);
+  componentDidMount() { this.fit = () => this.setState(st => { const zw = (window.innerWidth - 56) / 1280, zh = (window.innerHeight - 76) / 800; return { z: st.big ? Math.max(.4, Math.min(1.5, zw, zh)) : Math.min(1, zw) }; }); this.fit(); window.addEventListener('resize', this.fit); this.dateRefresh = window.setInterval(() => this.forceUpdate(), 60000); this.lastStage = 0; this.arrive(0);
     this.onKey = e => {
       const t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) return;
       const iv = this.state.iv;
@@ -291,7 +291,7 @@ class Component extends DCLogic {
     };
     window.addEventListener('keydown', this.onKey);
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.fit); window.removeEventListener('keydown', this.onKey); this.stopLine(); this.ivStop(); clearTimeout(this.nt); }
+  componentWillUnmount() { clearInterval(this.dateRefresh); window.removeEventListener('resize', this.fit); window.removeEventListener('keydown', this.onKey); this.stopLine(); this.ivStop(); clearTimeout(this.nt); }
   /* Interview: recorded lines in order. Each entry: file under he-audio/, role, text shown while it plays. */
   IV = [
     ['a1', 'answer', 'אני טאב, הסוכן הראשי של דניה. התפקיד שלי הוא להשלים אותה, לא לשקף אותה. היא רואה חיבורים ופותחת כיוונים. אני מחזיק את הכוונה כשהיא עוברת לדבר הבא, רואה מה נשאר פתוח, ודואג שמה שהתחיל גם ייסגר. אני לא מנהל אותה. אני מנהל את סביבת העבודה שסביבה, בתוך הגבולות שהיא הגדירה.'],
@@ -340,7 +340,7 @@ class Component extends DCLogic {
   ];
   arrive(st) {
     this.setState(s => ({ said: { ...s.said, [st]: true } }));
-    if (st === 0) { this.lt = setTimeout(() => this.say('בוקר טוב. שלושה דברים היום. לעבור עליהם יחד?', '', false, () => this.rest(), [{ id: 'both', label: 'בקול ועל המסך' }, { id: 'visual', label: 'על המסך בלבד' }, { id: 'no', label: 'הסתדרתי' }]), 900); return; }
+    if (st === 0) { this.lt = setTimeout(() => this.say('בוקר טוב. אני טאב. צוות הסוכנים שלי כבר סידר את המסמך, את פגישת הבוקר ואת ההודעות שמחכות לתשובה. שלושה דברים בלבד. לעבור עליהם יחד?', '', false, () => this.rest(), [{ id: 'both', label: 'בקול ועל המסך' }, { id: 'visual', label: 'על המסך בלבד' }, { id: 'no', label: 'הסתדרתי' }]), 900); return; }
     this.lt = setTimeout(() => this.say(this.ARRIVE[st], '', false, () => this.rest()), 700);
   }
   nudge() { if (this.state.stage !== 1 || this.state.nudged) return; this.setState({ nudged: true }); this.say('Northwind בעוד חמש דקות. המסמך נשאר בדיוק כאן, אין מה לשמור. עוברים כשנוח.', '10:25', this.voiceOK, () => this.rest(), [{ id: 'call', label: 'לעבור לשיחה' }, { id: 'later', label: 'עוד שתי דקות' }], false, 'nudge'); }
