@@ -332,16 +332,23 @@ class Component extends DCLogic {
     const st = this.state.stage;
     if (st !== this.lastStage) { this.lastStage = st; clearTimeout(this.nt); if (this.state.walk) this.walkStop(); else if (this.state.line.open && !this.keepLine) this.closeLine(); this.keepLine = false; if (!this.state.said[st]) this.arrive(st); }
   }
+  // Approved Nimrod copy is available as accessible text now.
+  // Four room clips are optional and must be recorded, reviewed, and uploaded before release.
   ARRIVE = [
-    null,
-    'המילים שלך, העותקים שלך. שניים על השולחן, אף פעם לא עשרים. את השלישי אני שומר למשפטית.',
-    'עשר וחצי, השיחה עם Northwind. זו השיחה שסוגרת את שאלת המסלול. השאלות הצפויות שלה כאן, עם התשובות שלך. אני רושם, מחוץ למצלמה.',
-    'זה היום. שתי התראות אמיתיות, ושום דבר מעבר. החדר מתאפס ביציאה.'
+    'בוקר טוב. אני טאב. איתי צוות סוכנים קטן: אחד בודק מה נשאר פתוח, אחד מכין את החומרים לפגישה, ואחד שומר שלא נפספס החלטה שצריכה אותך. הכנתי שלושה דברים להיום. נעבור עליהם?',
+    'השארתי על השולחן רק שני נוסחים. המקור שלך שמור, מה שלא אומת נשאר בחוץ, ודנה עדיין צריכה לאשר את הסעיף הפתוח. אפשר להתקדם.',
+    'אני כאן עם סיכום השיחה הקודמת, שלוש שאלות ותשובות מוכנות. את מנהלת את השיחה; אני דואג לרצף ולתיעוד.',
+    'הנה מה שנסגר היום ומה שעוד פתוח. יש רק שתי החלטות שממש צריכות אותך. את השאר ארגנתי למעקב.'
   ];
+  INTRO_CLIPS = ['tab-day-intro', 'tab-write-intro', 'tab-call-intro', 'tab-close-intro'];
   arrive(st) {
     this.setState(s => ({ said: { ...s.said, [st]: true } }));
-    if (st === 0) { this.lt = setTimeout(() => this.say('בוקר טוב. אני טאב. צוות הסוכנים שלי כבר סידר את המסמך, את פגישת הבוקר ואת ההודעות שמחכות לתשובה. שלושה דברים בלבד. לעבור עליהם יחד?', '', false, () => this.rest(), [{ id: 'both', label: 'בקול ועל המסך' }, { id: 'visual', label: 'על המסך בלבד' }, { id: 'no', label: 'הסתדרתי' }]), 900); return; }
-    this.lt = setTimeout(() => this.say(this.ARRIVE[st], '', false, () => this.rest()), 700);
+    if (st === 0) {
+      // Opening without a user gesture stays text-only because browsers may block audio autoplay.
+      this.lt = setTimeout(() => this.say(this.ARRIVE[0], '', false, () => this.rest(), [{ id: 'both', label: 'בקול ועל המסך' }, { id: 'visual', label: 'על המסך בלבד' }, { id: 'no', label: 'הסתדרתי' }]), 900);
+      return;
+    }
+    this.lt = setTimeout(() => this.say(this.ARRIVE[st], '', this.voiceOK, () => this.rest(), null, false, this.INTRO_CLIPS[st]), 700);
   }
   nudge() { if (this.state.stage !== 1 || this.state.nudged) return; this.setState({ nudged: true }); this.say('Northwind בעוד חמש דקות. המסמך נשאר בדיוק כאן, אין מה לשמור. עוברים כשנוח.', '10:25', this.voiceOK, () => this.rest(), [{ id: 'call', label: 'לעבור לשיחה' }, { id: 'later', label: 'עוד שתי דקות' }], false, 'nudge'); }
   choose(id) {
