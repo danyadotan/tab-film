@@ -15,7 +15,11 @@
 .tab-agent-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#168a78;box-shadow:0 0 0 3px #e5f4ef}
 .tab-agent-flow{display:inline-block;width:60px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ddd3bf,#168a78,#ddd3bf);background-size:200% 100%;animation:tab-agent-signal 2.8s linear infinite}
 @keyframes tab-agent-signal{from{background-position:0 0}to{background-position:200% 0}}
-@media(prefers-reduced-motion:reduce){.tab-agent-flow{animation:none}}
+.tab-synapse{stroke-dasharray:5 8;animation:tab-signal 2.3s linear infinite}
+.tab-synapse-delay{animation-delay:-1.1s}
+@keyframes tab-signal{to{stroke-dashoffset:-52}}
+
+@media(prefers-reduced-motion:reduce){.tab-agent-flow,.tab-synapse{animation:none}}
 </style>
 </helmet>
 <div dir="rtl" style="display:flex;flex-direction:row-reverse;align-items:flex-start;height:100%;font-family:var(--font-heading);color:var(--color-text);direction:rtl">
@@ -70,6 +74,16 @@
           </div>
         </sc-for>
       </div>
+      <svg viewBox="0 0 360 113" role="img" aria-label="העברות משימות בין ראשי צוותי הסוכנים במחלקות א׳ וב׳ והנהלה" style="width:100%;height:112px;margin-top:12px;background:#f8f7f4;border-radius:8px">
+        <rect x="223" y="8" width="123" height="28" rx="6" fill="#e9f1ed" stroke="#a9cbc1"/>
+        <text x="284" y="26" font-size="12" text-anchor="middle" fill="#24574f">ראש צוות א׳</text>
+        <rect x="14" y="8" width="123" height="28" rx="6" fill="#e9f1ed" stroke="#a9cbc1"/>
+        <text x="75" y="26" font-size="12" text-anchor="middle" fill="#24574f">ראש צוות ב׳</text>
+        <rect x="115" y="77" width="130" height="28" rx="6" fill="#efece7" stroke="#c8c2b8"/>
+        <text x="180" y="95" font-size="12" text-anchor="middle" fill="#615952">סוכני הנהלה</text>
+        <path class="tab-synapse" d="M284 37 C284 63 220 55 196 77" stroke="#178273" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path class="tab-synapse tab-synapse-delay" d="M75 37 C75 63 140 55 164 77" stroke="#178273" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
       <div style="display:flex;align-items:center;gap:9px;margin:14px 0 6px;font-size:13px;color:var(--color-neutral-700)">
         <span class="tab-agent-flow" aria-hidden="true"></span>
         צוות מחלקה א׳ ← הנהלה · צוות מחלקה ב׳ ← הנהלה
