@@ -24,7 +24,7 @@
 <div style="display:{{ d0 }};zoom:{{ z }}">
 <div style="font-size:30px;margin:0 0 6px;color:var(--color-neutral-700);display:{{ lab }}">1 · היום: העוזר</div>
 <div dir="rtl" style="width:1280px;height:800px;overflow:hidden;position:relative;background:var(--color-bg);box-shadow:var(--shadow-md);font-family:var(--font-heading);filter:{{ tone }}">
-  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="0" tabs="{{ tabs }}" time="יום ב׳ 5 באוק׳ · 8:40" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
+  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="0" tabs="{{ tabs }}" time="{{ deskDate0 }}" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
   <div style="position:absolute;right:{{ M.a.l }};top:{{ ctM }};width:{{ M.a.w }};zoom:{{ bz }};transition:right .3s,width .3s,top .6s cubic-bezier(.2,.8,.2,1)">
     <div style="font-size:15px;letter-spacing:.04em;color:var(--color-accent-2);font-weight:700">יום שני, 5 באוקטובר</div>
     <h1 style="margin:8px 0 0;font-size:{{ h1fs }};font-weight:600;line-height:1.08">בוקר טוב. זה היום שלך.</h1>
@@ -90,7 +90,7 @@
     </div>
   </div>
   <button onClick="{{ M.a.t }}" style="position:absolute;top:66px;left:56px;z-index:15;white-space:nowrap;display:{{ enl }}" class="btn btn-ghost">{{ M.a.lab }}</button>
-  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;left:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
+  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;right:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
   <sc-if value="{{ on0 }}" hint-placeholder-val="{{ true }}"><dc-import name="TAB Line Hebrew" style="zoom:{{ lz }}" top="{{ lineTop }}" line="{{ line }}" on-next="{{ walkNext }}" on-stop="{{ lineStop }}" on-ask="{{ ask }}" on-typing="{{ typing }}" on-choice="{{ choose }}" next-label="{{ walkNextLab }}" hint-size="0px,56px"></dc-import></sc-if>
 </div></div>
 
@@ -98,7 +98,7 @@
 <div style="display:{{ d1 }};zoom:{{ z }}">
 <div style="font-size:30px;margin:0 0 6px;color:var(--color-neutral-700);display:{{ lab }}">2 · כתיבה: העורך</div>
 <div dir="rtl" style="width:1280px;height:800px;overflow:hidden;position:relative;background:var(--color-bg);box-shadow:var(--shadow-md);font-family:var(--font-heading);filter:{{ tone }}">
-  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="1" tabs="{{ tabs }}" time="יום ב׳ 5 באוק׳ · 10:24" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
+  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="1" tabs="{{ tabs }}" time="{{ deskDate1 }}" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
   <div style="position:absolute;right:{{ M.w.l }};top:{{ ctM }};width:{{ M.w.w }};zoom:{{ bz }};transition:right .3s,width .3s,top .6s cubic-bezier(.2,.8,.2,1)">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px">
       <div style="display:flex;gap:4px">
@@ -143,7 +143,7 @@
     </div>
   </div>
   <button onClick="{{ M.w.t }}" style="position:absolute;top:66px;left:56px;z-index:15;white-space:nowrap;display:{{ enl }}" class="btn btn-ghost">{{ M.w.lab }}</button>
-  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;left:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
+  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;right:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
   <sc-if value="{{ on1 }}" hint-placeholder-val="{{ false }}"><dc-import name="TAB Line Hebrew" style="zoom:{{ lz }}" top="{{ lineTop }}" line="{{ line }}" on-next="{{ walkNext }}" on-stop="{{ lineStop }}" on-ask="{{ ask }}" on-typing="{{ typing }}" on-choice="{{ choose }}" next-label="{{ walkNextLab }}" hint-size="0px,56px"></dc-import></sc-if>
 </div></div>
 
@@ -151,7 +151,7 @@
 <div style="display:{{ d2 }};zoom:{{ z }}">
 <div style="font-size:30px;margin:0 0 6px;color:var(--color-neutral-700);display:{{ lab }}">3 · שיחה: המלווה</div>
 <div dir="rtl" style="width:1280px;height:800px;overflow:hidden;position:relative;background:var(--color-bg);box-shadow:var(--shadow-md);font-family:var(--font-heading);filter:{{ tone }}">
-  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="2" tabs="{{ tabs }}" time="יום ב׳ 5 באוק׳ · 10:30" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
+  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="2" tabs="{{ tabs }}" time="{{ deskDate2 }}" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
   <div style="position:absolute;right:{{ M.c.l }};top:{{ ctM }};width:{{ M.c.w }};zoom:{{ bz }};transition:right .3s,width .3s,top .6s cubic-bezier(.2,.8,.2,1)">
     <div style="font-size:15px;letter-spacing:.04em;color:var(--color-accent-2);font-weight:700">מוצמד לכל אורך השיחה</div>
     <div style="font-size:{{ stFs }};font-weight:600;line-height:1.2;margin-top:8px">יוצאים עם מסלול ותאריך התחלה לפריסה של 40 משתמשים.</div>
@@ -185,7 +185,7 @@
     </div>
   </div>
   <button onClick="{{ M.c.t }}" style="position:absolute;top:66px;left:56px;z-index:15;white-space:nowrap;display:{{ enl }}" class="btn btn-ghost">{{ M.c.lab }}</button>
-  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;left:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
+  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;right:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
   <sc-if value="{{ on2 }}" hint-placeholder-val="{{ false }}"><dc-import name="TAB Line Hebrew" style="zoom:{{ lz }}" top="{{ lineTop }}" line="{{ line }}" on-next="{{ walkNext }}" on-stop="{{ lineStop }}" on-ask="{{ ask }}" on-typing="{{ typing }}" on-choice="{{ choose }}" next-label="{{ walkNextLab }}" hint-size="0px,56px"></dc-import></sc-if>
 </div></div>
 
@@ -193,7 +193,7 @@
 <div style="display:{{ d3 }};zoom:{{ z }}">
 <div style="font-size:30px;margin:0 0 6px;color:var(--color-neutral-700);display:{{ lab }}">4 · סגירה: הספרן</div>
 <div dir="rtl" style="width:1280px;height:800px;overflow:hidden;position:relative;background:var(--color-bg);box-shadow:var(--shadow-md);font-family:var(--font-heading);filter:{{ tone }}">
-  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="3" tabs="{{ tabs }}" time="יום ב׳ 5 באוק׳ · 17:48" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
+  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="3" tabs="{{ tabs }}" time="{{ deskDate3 }}" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
   <div style="position:absolute;right:96px;top:{{ ctC }};width:{{ closeW }};zoom:{{ bzc }};transition:top .6s cubic-bezier(.2,.8,.2,1)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
       <h1 style="margin:0;font-size:{{ h1fs }};font-weight:600;line-height:1.08">זה היום.</h1>
@@ -233,7 +233,7 @@
     </div>
     
   </div>
-  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;left:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
+  <dc-import name="TAB Sideline Hebrew" prefs="{{ prefs }}" on-pref="{{ setPref }}" back-to="{{ backTo }}" on-back="{{ goBack }}" on-tab="{{ tabIt }}" style="position:absolute;right:0;top:{{ sideTop }};height:744px;zoom:{{ sz }};z-index:20" hint-size="36px,744px"></dc-import>
   <sc-if value="{{ on3 }}" hint-placeholder-val="{{ false }}"><dc-import name="TAB Line Hebrew" style="zoom:{{ lz }}" top="{{ lineTop }}" line="{{ line }}" on-next="{{ walkNext }}" on-stop="{{ lineStop }}" on-ask="{{ ask }}" on-typing="{{ typing }}" on-choice="{{ choose }}" next-label="{{ walkNextLab }}" hint-size="0px,56px"></dc-import></sc-if>
 </div></div>
 
@@ -279,7 +279,7 @@
 class Component extends DCLogic {
   INIT = { stage: 0, prev: null, board: false, bright: 85, warm: 25, sound: 'Soft', quiet: 'Digest', text: 'Roomy', motion: 'Full', pinned: false, asked: false, taken: false, copy: 'mine', joined: false, ok: {}, checked: {}, z: 1, walk: 0, walkMode: 'Both', said: {}, nudged: false, wide: {}, openRow: 0, big: true, iv: { open: false, i: -1, words: [], shown: 0, speaking: false }, line: { open: false, words: [], shown: 0, meta: '', speaking: false, controls: false, idle: false, choices: null } };
   state = { ...this.INIT };
-  componentDidMount() { this.fit = () => this.setState(st => { const zw = (window.innerWidth - 56) / 1280, zh = (window.innerHeight - 76) / 800; return { z: st.big ? Math.max(.4, Math.min(1.5, zw, zh)) : Math.min(1, zw) }; }); this.fit(); window.addEventListener('resize', this.fit); this.lastStage = 0; this.arrive(0);
+  componentDidMount() { this.fit = () => this.setState(st => { const zw = (window.innerWidth - 56) / 1280, zh = (window.innerHeight - 76) / 800; return { z: st.big ? Math.max(.4, Math.min(1.5, zw, zh)) : Math.min(1, zw) }; }); this.fit(); window.addEventListener('resize', this.fit); this.dateRefresh = window.setInterval(() => this.forceUpdate(), 60000); this.lastStage = 0; this.arrive(0);
     this.onKey = e => {
       const t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) return;
       const iv = this.state.iv;
@@ -291,7 +291,7 @@ class Component extends DCLogic {
     };
     window.addEventListener('keydown', this.onKey);
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.fit); window.removeEventListener('keydown', this.onKey); this.stopLine(); this.ivStop(); clearTimeout(this.nt); }
+  componentWillUnmount() { clearInterval(this.dateRefresh); window.removeEventListener('resize', this.fit); window.removeEventListener('keydown', this.onKey); this.stopLine(); this.ivStop(); clearTimeout(this.nt); }
   /* Interview: recorded lines in order. Each entry: file under he-audio/, role, text shown while it plays. */
   IV = [
     ['a1', 'answer', 'אני טאב, הסוכן הראשי של דניה. התפקיד שלי הוא להשלים אותה, לא לשקף אותה. היא רואה חיבורים ופותחת כיוונים. אני מחזיק את הכוונה כשהיא עוברת לדבר הבא, רואה מה נשאר פתוח, ודואג שמה שהתחיל גם ייסגר. אני לא מנהל אותה. אני מנהל את סביבת העבודה שסביבה, בתוך הגבולות שהיא הגדירה.'],
@@ -332,16 +332,23 @@ class Component extends DCLogic {
     const st = this.state.stage;
     if (st !== this.lastStage) { this.lastStage = st; clearTimeout(this.nt); if (this.state.walk) this.walkStop(); else if (this.state.line.open && !this.keepLine) this.closeLine(); this.keepLine = false; if (!this.state.said[st]) this.arrive(st); }
   }
+  // Approved Nimrod copy is available as accessible text now.
+  // Four room clips are optional and must be recorded, reviewed, and uploaded before release.
   ARRIVE = [
-    null,
-    'המילים שלך, העותקים שלך. שניים על השולחן, אף פעם לא עשרים. את השלישי אני שומר למשפטית.',
-    'עשר וחצי, השיחה עם Northwind. זו השיחה שסוגרת את שאלת המסלול. השאלות הצפויות שלה כאן, עם התשובות שלך. אני רושם, מחוץ למצלמה.',
-    'זה היום. שתי התראות אמיתיות, ושום דבר מעבר. החדר מתאפס ביציאה.'
+    'בוקר טוב. אני טאב. איתי צוות סוכנים קטן: אחד בודק מה נשאר פתוח, אחד מכין את החומרים לפגישה, ואחד שומר שלא נפספס החלטה שצריכה אותך. הכנתי שלושה דברים להיום. נעבור עליהם?',
+    'השארתי על השולחן רק שני נוסחים. המקור שלך שמור, מה שלא אומת נשאר בחוץ, ודנה עדיין צריכה לאשר את הסעיף הפתוח. אפשר להתקדם.',
+    'אני כאן עם סיכום השיחה הקודמת, שלוש שאלות ותשובות מוכנות. את מנהלת את השיחה; אני דואג לרצף ולתיעוד.',
+    'הנה מה שנסגר היום ומה שעוד פתוח. יש רק שתי החלטות שממש צריכות אותך. את השאר ארגנתי למעקב.'
   ];
+  INTRO_CLIPS = ['tab-day-intro', 'tab-write-intro', 'tab-call-intro', 'tab-close-intro'];
   arrive(st) {
     this.setState(s => ({ said: { ...s.said, [st]: true } }));
-    if (st === 0) { this.lt = setTimeout(() => this.say('בוקר טוב. שלושה דברים היום. לעבור עליהם יחד?', '', false, () => this.rest(), [{ id: 'both', label: 'בקול ועל המסך' }, { id: 'visual', label: 'על המסך בלבד' }, { id: 'no', label: 'הסתדרתי' }]), 900); return; }
-    this.lt = setTimeout(() => this.say(this.ARRIVE[st], '', false, () => this.rest()), 700);
+    if (st === 0) {
+      // Opening without a user gesture stays text-only because browsers may block audio autoplay.
+      this.lt = setTimeout(() => this.say(this.ARRIVE[0], '', false, () => this.rest(), [{ id: 'both', label: 'בקול ועל המסך' }, { id: 'visual', label: 'על המסך בלבד' }, { id: 'no', label: 'הסתדרתי' }]), 900);
+      return;
+    }
+    this.lt = setTimeout(() => this.say(this.ARRIVE[st], '', this.voiceOK, () => this.rest(), null, false, this.INTRO_CLIPS[st]), 700);
   }
   nudge() { if (this.state.stage !== 1 || this.state.nudged) return; this.setState({ nudged: true }); this.say('Northwind בעוד חמש דקות. המסמך נשאר בדיוק כאן, אין מה לשמור. עוברים כשנוח.', '10:25', this.voiceOK, () => this.rest(), [{ id: 'call', label: 'לעבור לשיחה' }, { id: 'later', label: 'עוד שתי דקות' }], false, 'nudge'); }
   choose(id) {
@@ -409,6 +416,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state, w = s.walk;
+    const dayText = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date());
     const iv = s.iv, ivN = this.IV.length, ivItem = iv.i >= 0 ? this.IV[iv.i] : null;
     const nav = n => this.setState(st => st.stage === n ? { board: false } : { stage: n, prev: st.stage, board: false });
     const go = n => e => { e && e.preventDefault && e.preventDefault(); nav(n); };
@@ -421,6 +429,7 @@ class Component extends DCLogic {
     const row = {}; [1, 2, 3].forEach(i => { const on = s.openRow === i; row['o' + i] = on; row['c' + i] = on ? '▾' : '◂'; row['t' + i] = () => this.setState({ openRow: on ? 0 : i }); });
     const DID = [['14 כרטיסיות מסוף השבוע קופלו לשלושה דברים', 'אותה מטרה, מקום אחד'], ['הערוץ ‎#launch-chat הושתק עד 10:00', '14 הודעות, אף אחת לא מזכירה אותך'], ['נשמר צילום מצב של מסמך v4 לפני העותק של דנה', 'הדרך חזרה שלך'], ['המסמך הוחזק לאורך השיחה', 'אין מה לשמור, שום דבר לא אבד'], ['11 הודעות הועברו לסיכום המרוכז של 14:00', 'ההגדרה שלך ליום שני']];
     return {
+      deskDate0: dayText + ' · 8:40', deskDate1: dayText + ' · 10:24', deskDate2: dayText + ' · 10:30', deskDate3: dayText + ' · 17:48',
       ivOn: iv.open, ivHasText: iv.i >= 0, ivEmpty: iv.i < 0,
       ivSaid: iv.words.slice(0, iv.shown).join(' ') + (iv.shown && iv.shown < iv.words.length ? ' ' : ''), ivRest: iv.words.slice(iv.shown).join(' '),
       ivCount: iv.i >= 0 ? (iv.i + 1) + ' / ' + ivN : '', ivRole: ivItem ? (ivItem[1] === 'answer' ? 'עונה' : ivItem[1] === 'swap' ? 'מחליף תפקידים' : 'שואל') : 'ראיון',

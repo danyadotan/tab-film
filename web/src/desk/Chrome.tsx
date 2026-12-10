@@ -7,6 +7,7 @@ export function Chrome({ compact, active, tabs, time, onGo }: { compact?: boolea
         <span>{p[0]}</span><span style={{ fontSize: 12, color: 'var(--color-neutral-600)', fontWeight: 400 }}>{p[1]}</span>
       </button>)}
     </div>}
+    <a href="/desk-he/" lang="he" aria-label="עברית" style={{ fontSize: 12, fontWeight: 700, textDecoration: 'none', color: 'var(--color-accent-700)', border: '1px solid var(--color-neutral-300)', padding: '4px 7px', borderRadius: 3 }}>עב</a>
     <div style={{ fontSize: 15, color: 'var(--color-neutral-600)', fontStyle: 'italic' }}>{time}</div>
   </div>;
 }
