@@ -24,7 +24,7 @@
 <div style="display:{{ d0 }};zoom:{{ z }}">
 <div style="font-size:30px;margin:0 0 6px;color:var(--color-neutral-700);display:{{ lab }}">1 · היום: העוזר</div>
 <div dir="rtl" style="width:1280px;height:800px;overflow:hidden;position:relative;background:var(--color-bg);box-shadow:var(--shadow-md);font-family:var(--font-heading);filter:{{ tone }}">
-  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="0" tabs="{{ tabs }}" time="יום ב׳ 5 באוק׳ · 8:40" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
+  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="0" tabs="{{ tabs }}" time="{{ deskDate0 }}" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
   <div style="position:absolute;right:{{ M.a.l }};top:{{ ctM }};width:{{ M.a.w }};zoom:{{ bz }};transition:right .3s,width .3s,top .6s cubic-bezier(.2,.8,.2,1)">
     <div style="font-size:15px;letter-spacing:.04em;color:var(--color-accent-2);font-weight:700">יום שני, 5 באוקטובר</div>
     <h1 style="margin:8px 0 0;font-size:{{ h1fs }};font-weight:600;line-height:1.08">בוקר טוב. זה היום שלך.</h1>
@@ -98,7 +98,7 @@
 <div style="display:{{ d1 }};zoom:{{ z }}">
 <div style="font-size:30px;margin:0 0 6px;color:var(--color-neutral-700);display:{{ lab }}">2 · כתיבה: העורך</div>
 <div dir="rtl" style="width:1280px;height:800px;overflow:hidden;position:relative;background:var(--color-bg);box-shadow:var(--shadow-md);font-family:var(--font-heading);filter:{{ tone }}">
-  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="1" tabs="{{ tabs }}" time="יום ב׳ 5 באוק׳ · 10:24" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
+  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="1" tabs="{{ tabs }}" time="{{ deskDate1 }}" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
   <div style="position:absolute;right:{{ M.w.l }};top:{{ ctM }};width:{{ M.w.w }};zoom:{{ bz }};transition:right .3s,width .3s,top .6s cubic-bezier(.2,.8,.2,1)">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px">
       <div style="display:flex;gap:4px">
@@ -151,7 +151,7 @@
 <div style="display:{{ d2 }};zoom:{{ z }}">
 <div style="font-size:30px;margin:0 0 6px;color:var(--color-neutral-700);display:{{ lab }}">3 · שיחה: המלווה</div>
 <div dir="rtl" style="width:1280px;height:800px;overflow:hidden;position:relative;background:var(--color-bg);box-shadow:var(--shadow-md);font-family:var(--font-heading);filter:{{ tone }}">
-  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="2" tabs="{{ tabs }}" time="יום ב׳ 5 באוק׳ · 10:30" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
+  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="2" tabs="{{ tabs }}" time="{{ deskDate2 }}" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
   <div style="position:absolute;right:{{ M.c.l }};top:{{ ctM }};width:{{ M.c.w }};zoom:{{ bz }};transition:right .3s,width .3s,top .6s cubic-bezier(.2,.8,.2,1)">
     <div style="font-size:15px;letter-spacing:.04em;color:var(--color-accent-2);font-weight:700">מוצמד לכל אורך השיחה</div>
     <div style="font-size:{{ stFs }};font-weight:600;line-height:1.2;margin-top:8px">יוצאים עם מסלול ותאריך התחלה לפריסה של 40 משתמשים.</div>
@@ -193,7 +193,7 @@
 <div style="display:{{ d3 }};zoom:{{ z }}">
 <div style="font-size:30px;margin:0 0 6px;color:var(--color-neutral-700);display:{{ lab }}">4 · סגירה: הספרן</div>
 <div dir="rtl" style="width:1280px;height:800px;overflow:hidden;position:relative;background:var(--color-bg);box-shadow:var(--shadow-md);font-family:var(--font-heading);filter:{{ tone }}">
-  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="3" tabs="{{ tabs }}" time="יום ב׳ 5 באוק׳ · 17:48" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
+  <dc-import name="TAB Chrome Hebrew" style="display:block;zoom:{{ cz }}" active="3" tabs="{{ tabs }}" time="{{ deskDate3 }}" on-go="{{ goPage }}" hint-size="100%,56px"></dc-import>
   <div style="position:absolute;right:96px;top:{{ ctC }};width:{{ closeW }};zoom:{{ bzc }};transition:top .6s cubic-bezier(.2,.8,.2,1)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
       <h1 style="margin:0;font-size:{{ h1fs }};font-weight:600;line-height:1.08">זה היום.</h1>
@@ -409,6 +409,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state, w = s.walk;
+    const dayText = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date());
     const iv = s.iv, ivN = this.IV.length, ivItem = iv.i >= 0 ? this.IV[iv.i] : null;
     const nav = n => this.setState(st => st.stage === n ? { board: false } : { stage: n, prev: st.stage, board: false });
     const go = n => e => { e && e.preventDefault && e.preventDefault(); nav(n); };
@@ -421,6 +422,7 @@ class Component extends DCLogic {
     const row = {}; [1, 2, 3].forEach(i => { const on = s.openRow === i; row['o' + i] = on; row['c' + i] = on ? '▾' : '◂'; row['t' + i] = () => this.setState({ openRow: on ? 0 : i }); });
     const DID = [['14 כרטיסיות מסוף השבוע קופלו לשלושה דברים', 'אותה מטרה, מקום אחד'], ['הערוץ ‎#launch-chat הושתק עד 10:00', '14 הודעות, אף אחת לא מזכירה אותך'], ['נשמר צילום מצב של מסמך v4 לפני העותק של דנה', 'הדרך חזרה שלך'], ['המסמך הוחזק לאורך השיחה', 'אין מה לשמור, שום דבר לא אבד'], ['11 הודעות הועברו לסיכום המרוכז של 14:00', 'ההגדרה שלך ליום שני']];
     return {
+      deskDate0: dayText + ' · 8:40', deskDate1: dayText + ' · 10:24', deskDate2: dayText + ' · 10:30', deskDate3: dayText + ' · 17:48',
       ivOn: iv.open, ivHasText: iv.i >= 0, ivEmpty: iv.i < 0,
       ivSaid: iv.words.slice(0, iv.shown).join(' ') + (iv.shown && iv.shown < iv.words.length ? ' ' : ''), ivRest: iv.words.slice(iv.shown).join(' '),
       ivCount: iv.i >= 0 ? (iv.i + 1) + ' / ' + ivN : '', ivRole: ivItem ? (ivItem[1] === 'answer' ? 'עונה' : ivItem[1] === 'swap' ? 'מחליף תפקידים' : 'שואל') : 'ראיון',
