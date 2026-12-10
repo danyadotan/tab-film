@@ -17,10 +17,20 @@
     },
     {
       "src": "^/desk$",
-      "dest": "/desk.html"
+      "status": 307,
+      "headers": {
+        "Location": "/desk-he/"
+      }
     },
     {
       "src": "^/$",
+      "status": 307,
+      "headers": {
+        "Location": "/desk-he/"
+      }
+    },
+    {
+      "src": "^/desk-en/?$",
       "dest": "/desk.html"
     },
     {
